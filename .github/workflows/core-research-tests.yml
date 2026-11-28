@@ -1,0 +1,52 @@
+name: Core research tests
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "config/**"
+      - "data/processed/**"
+      - "models/hmm_daily.pkl"
+      - ".github/workflows/core-research-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "config/**"
+      - "data/processed/**"
+      - "models/hmm_daily.pkl"
+      - ".github/workflows/core-research-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-research-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source and stored test fixtures
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight core test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=2.0" "pandas>=2.2" pyarrow pyyaml scikit-learn scipy hmmlearn pytest
+
+      - name: Run causal feature, HMM, data and trading tests
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q             tests/test_data.py             tests/test_features.py             tests/test_hmm.py             tests/test_backtest.py             tests/test_rulebook.py             tests/test_trading.py

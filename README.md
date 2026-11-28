@@ -6,6 +6,24 @@
 
 > **Research conclusion:** The chosen Transformer classified held-out HMM regimes well, but **no realistic ETF strategy was profitable in both unseen periods, and none beat the 6% cash benchmark in either**. Classification accuracy should not be confused with profitable trading. This project is academic research, not investment advice.
 
+## Dashboard preview
+
+The deployed application includes **Overview**, **Regimes**, **Models**, **Replay**, **Trading**, and **Method & limitations** pages. Its plots and tables are interactive on Streamlit Cloud.
+
+[**Open the live NexTrade dashboard**](https://nextrade-vs1.streamlit.app/)
+
+The images below are screenshots **already stored in this repository** (from an academic review); the live application may have newer views.
+
+| Overview | Market regimes |
+| --- | --- |
+| ![NexTrade overview dashboard](deliverables/review2/figures/dash_overview.png) | ![Nifty 50 regime visualization](deliverables/review2/figures/dash_regimes.png) |
+
+| Replay | Trading analysis |
+| --- | --- |
+| ![Bar-by-bar replay dashboard](deliverables/review2/figures/dash_replay.png) | ![Trading comparisons dashboard](deliverables/review2/figures/dash_trading.png) |
+
+**At a glance (saved project reports):** 87.9% held-out test accuracy and 81.1% fresh-data accuracy **against HMM-generated regime labels**, rather than future price-direction accuracy. Strategy results and baseline comparisons are explained below.
+
 ## Quick start (dashboard)
 
 Requires Python 3 and pip. From the repository root:
